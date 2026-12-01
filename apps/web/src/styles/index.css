@@ -1,0 +1,353 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  body {
+    @apply m-0 min-h-screen font-sans antialiased;
+  }
+
+  h1 {
+    @apply text-3xl font-bold tracking-tight sm:text-4xl;
+  }
+
+  h2 {
+    @apply text-xl font-bold;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-surface p-6 shadow-card;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-brand text-brand-contrast hover:bg-brand-strong;
+  }
+
+  .btn-secondary {
+    @apply border border-border bg-surface text-text hover:bg-surface-2;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-border bg-surface px-4 py-3 text-base text-text placeholder:text-muted;
+  }
+
+  .field-label {
+    @apply mb-1 block text-sm font-semibold;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full bg-surface-2 px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-strong;
+  }
+
+  .chip {
+    @apply rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:bg-surface-2;
+  }
+
+  .chip-active {
+    @apply border-brand bg-brand text-brand-contrast hover:bg-brand-strong;
+  }
+
+  .nav-link {
+    @apply rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-text;
+  }
+
+  .nav-link-active {
+    @apply bg-surface-2 text-text;
+  }
+}
+
+/* --- Pantalla de entrada ---
+   Los colores llegan de la administración como variables CSS en el contenedor. */
+.login-shell {
+  background-color: var(--login-background);
+  color: var(--login-text);
+  border-radius: 28px;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.login-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  width: 100%;
+  max-width: 960px;
+  min-height: 460px;
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: var(--login-card);
+  box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 767px) {
+  .login-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .login-media {
+    height: 220px;
+    min-height: 220px;
+  }
+}
+
+.login-media {
+  position: relative;
+  min-height: 240px;
+  overflow: hidden;
+  background-color: var(--art-sky-bottom);
+}
+
+.login-media-image,
+.login-media-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Degradado oscuro abajo para que el texto se lea bien sobre cualquier imagen. */
+.login-media::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 55%;
+  background: linear-gradient(to top, var(--art-media-overlay), transparent);
+  pointer-events: none;
+}
+
+.login-media-text {
+  position: absolute;
+  z-index: 1;
+  inset-inline: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  margin: 0;
+  color: var(--color-on-media);
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: pre-line;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.login-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+  font-weight: 800;
+  color: var(--login-text);
+}
+
+.login-title {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--login-text);
+}
+
+.login-subtitle {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--login-text) 65%, transparent);
+}
+
+.login-form {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.login-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.login-input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--login-text) 18%, transparent);
+  background-color: color-mix(in srgb, var(--login-text) 5%, var(--login-card));
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  color: var(--login-text);
+}
+
+.login-input::placeholder {
+  color: color-mix(in srgb, var(--login-text) 45%, transparent);
+}
+
+.login-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.login-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.login-link {
+  color: var(--login-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.login-button {
+  width: 100%;
+  border-radius: 10px;
+  background-color: var(--login-primary);
+  color: var(--login-on-primary);
+  padding: 0.8rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-button:hover {
+  filter: brightness(1.08);
+}
+
+.login-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.login-notice {
+  margin-top: 0.75rem;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--login-text) 18%, transparent);
+  background-color: color-mix(in srgb, var(--login-text) 6%, var(--login-card));
+  padding: 0.85rem 1rem;
+  font-size: 0.85rem;
+}
+
+.login-signup {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.login-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--login-text);
+}
+
+/* --- Administración del login --- */
+.admin-notice {
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-2);
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.admin-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .admin-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+}
+
+.admin-color {
+  display: block;
+}
+
+.admin-color-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-color-controls input[type='color'] {
+  height: 2.5rem;
+  width: 4rem;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: none;
+  cursor: pointer;
+}
+
+.admin-color-controls code {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.admin-preview {
+  padding: 1rem;
+}
+
+.admin-preview .login-card {
+  max-width: 100%;
+  min-height: 260px;
+}
+
+.admin-preview .login-side {
+  padding: 1.25rem;
+  gap: 0.5rem;
+}
+
+.admin-preview .login-media-text {
+  font-size: 1.1rem;
+}
+
+.login-preview-title {
+  font-size: 1.1rem;
+  text-align: left;
+}

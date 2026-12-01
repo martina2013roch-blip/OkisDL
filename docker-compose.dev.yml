@@ -1,0 +1,51 @@
+# Configuración de desarrollo: recarga automática y puertos limitados a 127.0.0.1.
+# Uso: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+services:
+  db:
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+
+  api:
+    image: okisdl-api:dev
+    build:
+      target: dev
+    command: sh -c "npx prisma migrate deploy && npx nest start --watch"
+    environment:
+      NODE_ENV: development
+    volumes:
+      # El código se monta desde el ordenador para que los cambios se apliquen solos.
+      - ./apps/api/src:/app/apps/api/src
+      # El esquema y las migraciones también, para poder crearlas desde el contenedor.
+      - ./apps/api/prisma:/app/apps/api/prisma
+    ports:
+      - "127.0.0.1:${API_PORT:-3000}:3000"
+    healthcheck:
+      start_period: 90s
+
+  web:
+    image: okisdl-web:dev
+    build:
+      target: dev
+    command: npm run dev -w @okisdl/web -- --host 0.0.0.0
+    environment:
+      # Dentro de Docker, el backend se llama "api" (nombre del servicio).
+      VITE_API_PROXY_TARGET: http://api:3000
+      # El navegador abre el puerto 8080, así que la recarga en caliente usa ese puerto.
+      VITE_HMR_PORT: "8080"
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./apps/web/src:/app/apps/web/src
+      - ./apps/web/index.html:/app/apps/web/index.html
+      - ./apps/web/vite.config.ts:/app/apps/web/vite.config.ts
+      - ./apps/web/tailwind.config.cjs:/app/apps/web/tailwind.config.cjs
+      - ./apps/web/postcss.config.cjs:/app/apps/web/postcss.config.cjs
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:5173"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  proxy:
+    # En desarrollo no hace falta Nginx: Vite sirve la web y hace de puente con /api.
+    profiles: ["produccion"]

@@ -1,0 +1,54 @@
+/*
+ * Tokens de diseño de OkisDL.
+ * Ningún componente debe usar colores literales: todos salen de aquí.
+ * El tema se cambia con el atributo data-theme en <html>.
+ */
+:root {
+  color-scheme: light;
+
+  --color-bg: #f6f3ff;
+  --color-surface: #ffffff;
+  --color-surface-2: #efe9ff;
+  --color-text: #241a35;
+  --color-muted: #6a5f80;
+  --color-border: #ded5f5;
+  --color-brand: #7a3ff2;
+  --color-brand-strong: #5f2bd0;
+  --color-brand-contrast: #ffffff;
+  --color-accent: #ff5c9e;
+  --color-danger: #b32d47;
+  --color-success: #15724c;
+
+  --radius-lg: 18px;
+  --shadow-card: 0 18px 40px -24px rgba(58, 26, 120, 0.45);
+
+  /* Ilustración de fábrica del login */
+  --art-sky-top: #cbe6f7;
+  --art-sky-bottom: #8fc3e4;
+  --art-cloud: #ffffff;
+  --art-sun: #fff3c4;
+  --art-star: #ffffff;
+  --art-hill: #78b58a;
+  --art-hill-2: #5d9b74;
+  --art-media-overlay: rgba(17, 24, 39, 0.55);
+  --color-on-media: #ffffff;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #120d1d;
+  --color-surface: #1b1430;
+  --color-surface-2: #241a3d;
+  --color-text: #f3edff;
+  --color-muted: #b6a9d4;
+  --color-border: #352a52;
+  --color-brand: #a77bff;
+  --color-brand-strong: #8f5bff;
+  --color-brand-contrast: #150c26;
+  --color-accent: #ff8cbd;
+  --color-danger: #ff8ba0;
+  --color-success: #63d6a4;
+
+  --shadow-card: 0 18px 40px -24px rgba(0, 0, 0, 0.65);
+}

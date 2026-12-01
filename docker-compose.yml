@@ -1,0 +1,67 @@
+# Configuración tipo producción.
+# Desarrollo: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+name: okisdl
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-okisdl}
+      POSTGRES_USER: ${POSTGRES_USER:-okisdl}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-okisdl_local_dev}
+    volumes:
+      - okisdl-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    image: okisdl-api:prod
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: runner
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-okisdl}:${POSTGRES_PASSWORD:-okisdl_local_dev}@db:5432/${POSTGRES_DB:-okisdl}?schema=public
+      # Clave temporal de la zona de administración. Cámbiala antes de publicar.
+      ADMIN_KEY: ${ADMIN_KEY:-okisdl_admin_dev}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  web:
+    image: okisdl-web:prod
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: prod
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  proxy:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./proxy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+      - web
+    restart: unless-stopped
+
+volumes:
+  okisdl-db-data:
