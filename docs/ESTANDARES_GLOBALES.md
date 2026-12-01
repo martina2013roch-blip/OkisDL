@@ -233,6 +233,14 @@ Toda ejecución, instalación, integración y prueba del proyecto se hace en Doc
 
 ## 14. Versionado y entrega
 
+Ramas del repositorio:
+
+- `main`: rama por defecto y publicada. Recibe los cambios mediante pull request, normalmente desde `develop`.
+- `develop`: rama de integración. Aquí se trabaja el día a día.
+- `release`: versión estable cerrada. Se actualiza desde `develop` al cerrar una versión y no se edita a mano.
+
+Cuando GitHub muestra «Compare & pull request» es solo un aviso de que una rama tiene commits que `main` todavía no tiene; no hay que abrir una pull request por cada aviso.
+
 - Una sola fuente de versión por proyecto (`package.json` de la raíz).
 - Mantener el registro de Novedades.
 - No hacer commit, push o merge sin autorización expresa.
