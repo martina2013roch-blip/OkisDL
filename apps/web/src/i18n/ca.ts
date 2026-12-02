@@ -197,7 +197,7 @@ export const ca: Messages = {
         body: [
           'Aquí entraràs amb el teu compte quan estigui a punt.',
           'De moment és una vista prèvia: no entra enlloc.',
-          'Pots canviar l’idioma i el tema des de la capçalera.',
+          'Pots canviar l’idioma a dalt a la dreta. El tema es tria a la capçalera en entrar.',
         ],
       },
       {
@@ -251,6 +251,30 @@ export const ca: Messages = {
         body: 'La pantalla d’entrada té el disseny nou, amb imatge, colors i text configurables des de l’administració. També s’ha afegit el botó de tancar sessió.',
         route: '#/admin',
       },
+      {
+        id: 'v0-2-1',
+        date: '2026-12-02',
+        tag: 'mejora',
+        title: 'La barra superior, després d’entrar',
+        body: 'La barra amb la navegació, el tema i el tancament de sessió apareix a totes les pantalles posteriors al login. A la pantalla d’entrada l’idioma es canvia a dalt a la dreta.',
+        route: '#/',
+      },
+      {
+        id: 'v0-2-2',
+        date: '2026-12-02',
+        tag: 'mejora',
+        title: 'El login s’adapta a pantalles petites',
+        body: 'La pantalla d’entrada ja no fa scroll vertical als mòbils: s’amaga la il·lustració i el formulari es compacta. També cap a finestres d’escriptori de poca alçada.',
+        route: '#/',
+      },
+      {
+        id: 'v0-2-3',
+        date: '2026-12-02',
+        tag: 'mejora',
+        title: 'Fora el peu de pàgina',
+        body: 'La web ja no mostra el peu de pàgina. L’administració del login continua disponible escrivint #/admin a l’adreça.',
+        route: '#/admin',
+      },
     ],
   },
   help: {
@@ -259,7 +283,7 @@ export const ca: Messages = {
     steps: [
       'Demana a una persona adulta que engegui OkisDL (està explicat a la guia d’inici).',
       'Obre l’adreça http://localhost:8080 al navegador.',
-      'Tria el teu idioma i el tema clar o fosc a la capçalera.',
+      'Tria el teu idioma a dalt a la dreta. El tema es tria a la capçalera en entrar.',
       'Prem «Veure l’assistent de benvinguda» per provar les preguntes.',
     ],
     adultNote:

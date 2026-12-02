@@ -13,6 +13,7 @@ interface AppShellProps {
 
 export function AppShell({ route, navigate, children }: AppShellProps) {
   const { m } = useLang();
+  const isLogin = route === 'login';
 
   const links: { route: Route; label: string }[] = [
     { route: 'help', label: m.nav.help },
@@ -22,83 +23,77 @@ export function AppShell({ route, navigate, children }: AppShellProps) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-brand-contrast"
-      >
-        {m.nav.skip}
-      </a>
-
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-3 px-4 py-3">
-          <button
-            type="button"
-            onClick={() => navigate('login')}
-            className="flex items-center gap-2 rounded-lg px-1 py-1 text-brand"
+      {!isLogin && (
+        <>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-brand-contrast"
           >
-            <Logo />
-            <span className="text-lg font-bold text-text">{m.app.name}</span>
-          </button>
+            {m.nav.skip}
+          </a>
 
-          <nav aria-label={m.app.name} className="ml-auto flex flex-wrap items-center gap-1">
-            {links.map((link) => (
+          <header className="sticky top-0 z-40 border-b border-border bg-surface">
+            <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-3 px-4 py-3">
               <button
-                key={link.route}
                 type="button"
-                onClick={() => navigate(link.route)}
-                aria-current={route === link.route ? 'page' : undefined}
-                className={route === link.route ? 'nav-link nav-link-active' : 'nav-link'}
+                onClick={() => navigate('login')}
+                className="flex items-center gap-2 rounded-lg px-1 py-1 text-brand"
               >
-                {link.label}
+                <Logo />
+                <span className="text-lg font-bold text-text">{m.app.name}</span>
               </button>
-            ))}
-          </nav>
 
-          <LanguageSwitcher />
-          <ThemeToggle />
+              <nav aria-label={m.app.name} className="ml-auto flex flex-wrap items-center gap-1">
+                {links.map((link) => (
+                  <button
+                    key={link.route}
+                    type="button"
+                    onClick={() => navigate(link.route)}
+                    aria-current={route === link.route ? 'page' : undefined}
+                    className={route === link.route ? 'nav-link nav-link-active' : 'nav-link'}
+                  >
+                    {link.label}
+                  </button>
+                ))}
+              </nav>
 
-          {route !== 'login' && (
-            <button
-              type="button"
-              className="nav-link flex items-center gap-1"
-              onClick={() => navigate('login')}
-              title={m.nav.logout}
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-5 w-5"
+              <LanguageSwitcher />
+              <ThemeToggle />
+
+              <button
+                type="button"
+                className="nav-link flex items-center gap-1"
+                onClick={() => navigate('login')}
+                title={m.nav.logout}
               >
-                <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
-                <path d="m9 16-4-4 4-4" />
-                <path d="M5 12h11" />
-              </svg>
-              <span className="hidden sm:inline">{m.nav.logout}</span>
-            </button>
-          )}
-        </div>
-      </header>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                >
+                  <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
+                  <path d="m9 16-4-4 4-4" />
+                  <path d="M5 12h11" />
+                </svg>
+                <span className="hidden sm:inline">{m.nav.logout}</span>
+              </button>
+            </div>
+          </header>
+        </>
+      )}
 
-      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      <main
+        id="main"
+        className={`mx-auto w-full max-w-5xl flex-1 px-4 ${isLogin ? 'login-main' : 'py-8'}`}
+      >
         {children}
       </main>
 
-      <footer className="border-t border-border bg-surface">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-sm text-muted">
-          <span>{m.footer.note}</span>
-          <span className="flex flex-wrap items-center gap-3">
-            <button type="button" className="nav-link" onClick={() => navigate('admin')}>
-              {m.nav.admin}
-            </button>
-            <span>{m.app.tagline}</span>
-          </span>
-        </div>
-      </footer>
     </div>
   );
 }

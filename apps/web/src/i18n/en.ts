@@ -197,7 +197,7 @@ export const en: Messages = {
         body: [
           'This is where you will sign in with your account when it is ready.',
           'For now it is a preview: it does not sign you in anywhere.',
-          'You can change the language and the theme from the header.',
+          'You can change the language at the top right. Choose the theme in the header once you enter.',
         ],
       },
       {
@@ -251,6 +251,30 @@ export const en: Messages = {
         body: 'The sign-in screen has the new design, with image, colours and text configurable from the admin area. A sign-out button was added too.',
         route: '#/admin',
       },
+      {
+        id: 'v0-2-1',
+        date: '2026-12-02',
+        tag: 'mejora',
+        title: 'The top bar, after signing in',
+        body: 'The bar with navigation, theme and sign-out appears on every screen after login. On the sign-in screen, the language is changed at the top right.',
+        route: '#/',
+      },
+      {
+        id: 'v0-2-2',
+        date: '2026-12-02',
+        tag: 'mejora',
+        title: 'The login fits small screens',
+        body: 'The sign-in screen no longer scrolls vertically on phones: the artwork is hidden and the form is compact. It also fits short desktop windows.',
+        route: '#/',
+      },
+      {
+        id: 'v0-2-3',
+        date: '2026-12-02',
+        tag: 'mejora',
+        title: 'Footer removed',
+        body: 'The website no longer shows the footer. The login administration is still available by typing #/admin in the address.',
+        route: '#/admin',
+      },
     ],
   },
   help: {
@@ -259,7 +283,7 @@ export const en: Messages = {
     steps: [
       'Ask an adult to start OkisDL (it is explained in the getting-started guide).',
       'Open http://localhost:8080 in your browser.',
-      'Choose your language and the light or dark theme in the header.',
+      'Choose your language at the top right. Choose the theme in the header once you enter.',
       'Press “Try the welcome wizard” to test the questions.',
     ],
     adultNote:

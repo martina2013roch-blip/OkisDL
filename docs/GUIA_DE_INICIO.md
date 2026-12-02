@@ -69,7 +69,7 @@ La imagen se guarda en la base de datos. Debe ser propia o tener permiso para us
 ## 4. Probar que todo funciona
 
 1. Abre <http://localhost:8080/api/health>. Debe responder algo como `{"status":"ok","database":"up"}`.
-2. Abre <http://localhost:8080>, elige idioma y tema, y pulsa «Ver el wizard de bienvenida».
+2. Abre <http://localhost:8080>, elige el idioma y pulsa «Ver el wizard de bienvenida». El tema se elige después, en la barra superior.
 3. Completa las seis preguntas y comprueba que aparece la pantalla de resumen.
 
 ## 5. Ejecutar las pruebas

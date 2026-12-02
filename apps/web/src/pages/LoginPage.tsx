@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import { LOGIN_SETTINGS_DEFAULTS } from '@okisdl/types';
 import type { LoginSettingsDto } from '@okisdl/types';
 import { fetchLoginSettings } from '../api/client';
+import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { LoginArtwork } from '../components/LoginArtwork';
 import { Logo } from '../components/Logo';
 import { useLang } from '../i18n/LangProvider';
@@ -51,6 +52,10 @@ export function LoginPage({ navigate }: { navigate: (route: Route) => void }) {
 
   return (
     <div className="login-shell" style={style}>
+      <div className="login-controls">
+        <LanguageSwitcher variant="login" />
+      </div>
+
       <div className="login-card">
         <div className="login-media">
           {imageUrl ? (

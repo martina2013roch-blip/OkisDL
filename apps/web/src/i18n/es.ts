@@ -197,7 +197,7 @@ export const es: Messages = {
         body: [
           'Aquí entrarás con tu cuenta cuando esté lista.',
           'De momento es una vista previa: no entra en ningún sitio.',
-          'Puedes cambiar el idioma y el tema desde la cabecera.',
+          'Puedes cambiar el idioma arriba a la derecha. El tema se elige en la cabecera al entrar.',
         ],
       },
       {
@@ -251,6 +251,30 @@ export const es: Messages = {
         body: 'La pantalla de entrada tiene el diseño nuevo, con imagen, colores y texto configurables desde la administración. También se ha añadido el botón de cerrar sesión.',
         route: '#/admin',
       },
+      {
+        id: 'v0-2-1',
+        date: '2026-12-02',
+        tag: 'mejora',
+        title: 'La barra superior, después de entrar',
+        body: 'La barra con la navegación, el tema y el cierre de sesión aparece en todas las pantallas posteriores al login. En la pantalla de entrada el idioma se cambia arriba a la derecha.',
+        route: '#/',
+      },
+      {
+        id: 'v0-2-2',
+        date: '2026-12-02',
+        tag: 'mejora',
+        title: 'El login se adapta a pantallas pequeñas',
+        body: 'La pantalla de entrada ya no hace scroll vertical en móviles: se oculta la ilustración y el formulario se compacta. También cabe en ventanas de escritorio de poca altura.',
+        route: '#/',
+      },
+      {
+        id: 'v0-2-3',
+        date: '2026-12-02',
+        tag: 'mejora',
+        title: 'Fuera el pie de página',
+        body: 'La web ya no muestra el pie de página. La administración del login sigue disponible escribiendo #/admin en la dirección.',
+        route: '#/admin',
+      },
     ],
   },
   help: {
@@ -259,7 +283,7 @@ export const es: Messages = {
     steps: [
       'Pide a una persona adulta que arranque OkisDL (está explicado en la guía de inicio).',
       'Abre la dirección http://localhost:8080 en el navegador.',
-      'Elige tu idioma y el tema claro u oscuro en la cabecera.',
+      'Elige tu idioma arriba a la derecha. El tema se elige en la cabecera al entrar.',
       'Pulsa «Ver el wizard de bienvenida» para probar las preguntas.',
     ],
     adultNote:
