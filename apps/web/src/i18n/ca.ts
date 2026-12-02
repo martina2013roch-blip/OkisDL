@@ -40,7 +40,7 @@ export const ca: Messages = {
     previewBadge: 'Vista prèvia',
     noticeTitle: 'Els comptes encara no estan actius',
     noticeBody:
-      'Estem preparant el sistema de comptes. Aquesta pantalla ja ensenya com serà, però encara no entra enlloc.',
+      'Estem preparant el sistema de comptes. Pots prémer «Entrar» per veure una vista prèvia del panell, però encara no es desa cap sessió real.',
     previewCta: 'Veure l’assistent de benvinguda',
   },
   admin: {
@@ -187,6 +187,36 @@ export const ca: Messages = {
     previewNote: 'Vista prèvia: encara no hi ha contingut guardat.',
     comingSoon: 'Properament',
   },
+  sidebar: {
+    profileName: 'El teu perfil',
+    profileRole: 'Vista prèvia',
+    menuLabel: 'Menú',
+    home: 'Inici',
+    profile: 'Perfil',
+    friends: 'Amics',
+    activity: 'Activitat',
+    settingsLabel: 'Ajustos',
+    supportLabel: 'Ajuda i guies',
+    signOut: 'Tancar la sessió',
+    openMenu: 'Obrir el menú',
+    closeMenu: 'Tancar el menú',
+    previewNote: 'Vista prèvia sense comptes reals.',
+  },
+  modules: {
+    badge: 'Properament',
+    profile: {
+      title: 'El teu perfil',
+      body: 'Aquí podràs canviar el teu nom, la teva foto, els colors del teu espai i el fons de pantalla. Encara no està disponible.',
+    },
+    friends: {
+      title: 'Amics',
+      body: 'Aquí veuràs les persones que segueixes i qui et segueix, i les podràs buscar pel nom. Encara no està disponible.',
+    },
+    activity: {
+      title: 'La teva activitat',
+      body: 'Aquí veuràs quantes pel·lícules, sèries, documentals i llibres has vist o llegit, amb el seu gràfic i la seva llista. Encara no està disponible.',
+    },
+  },
   academy: {
     title: 'Acadèmia',
     intro: 'Guies curtes de cada pantalla, perquè sàpigues què pots fer.',
@@ -196,8 +226,9 @@ export const ca: Messages = {
         title: 'La pantalla d’entrada',
         body: [
           'Aquí entraràs amb el teu compte quan estigui a punt.',
-          'De moment és una vista prèvia: no entra enlloc.',
-          'Pots canviar l’idioma a dalt a la dreta. El tema es tria a la capçalera en entrar.',
+          'Pots prémer «Entrar» per obrir una vista prèvia del panell, encara que no es desa cap sessió real.',
+          'A la pantalla d’entrada, l’idioma es canvia a dalt a la dreta.',
+          'En entrar, el tema i l’idioma també es poden canviar des de la capçalera o el panell lateral.',
         ],
       },
       {
@@ -215,6 +246,16 @@ export const ca: Messages = {
         body: [
           'Aquí hi hauran les teves pel·lícules, sèries, documentals i llibres.',
           'La barra de cerca buscarà només dins del que tu tens guardat.',
+        ],
+      },
+      {
+        id: 'sidebar',
+        title: 'El panell lateral',
+        body: [
+          'Apareix en entrar i reuneix el perfil, l’inici, els amics i l’activitat.',
+          'El perfil, els amics i l’activitat són pàgines de mostra: encara no guarden dades.',
+          'Pots plegar la secció Ajuda i guies per deixar el panell més curt.',
+          'Des del mateix panell pots canviar l’idioma i el tema, obrir l’Ajuda i tancar la sessió.',
         ],
       },
       {
@@ -275,6 +316,22 @@ export const ca: Messages = {
         body: 'La web ja no mostra el peu de pàgina. L’administració del login continua disponible escrivint #/admin a l’adreça.',
         route: '#/admin',
       },
+      {
+        id: 'v0-3-0',
+        date: '2026-12-02',
+        tag: 'nuevo',
+        title: 'Panell lateral després d’entrar',
+        body: 'En prémer «Entrar» s’obre una vista prèvia amb un panell lateral que porta a Inici, Perfil, Amics i Activitat, i permet tancar la sessió. Perfil, Amics i Activitat encara són pàgines de mostra.',
+        route: '/inicio',
+      },
+      {
+        id: 'v0-3-1',
+        date: '2026-12-02',
+        tag: 'mejora',
+        title: 'Panell lateral a pantalla completa',
+        body: 'El panell lateral s’ha enganxat a l’esquerra, el contingut aprofita tot l’ample de la pantalla i la secció Ajuda i guies es pot plegar.',
+        route: '/inicio',
+      },
     ],
   },
   help: {
@@ -283,7 +340,7 @@ export const ca: Messages = {
     steps: [
       'Demana a una persona adulta que engegui OkisDL (està explicat a la guia d’inici).',
       'Obre l’adreça http://localhost:8080 al navegador.',
-      'Tria el teu idioma a dalt a la dreta. El tema es tria a la capçalera en entrar.',
+      'Tria el teu idioma a dalt a la dreta. El tema i l’idioma també es canvien a la capçalera o al panell lateral en entrar.',
       'Prem «Veure l’assistent de benvinguda» per provar les preguntes.',
     ],
     adultNote:

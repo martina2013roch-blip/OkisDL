@@ -40,7 +40,7 @@ export const es: Messages = {
     previewBadge: 'Vista previa',
     noticeTitle: 'Las cuentas todavía no están activas',
     noticeBody:
-      'Estamos preparando el sistema de cuentas. Esta pantalla ya enseña cómo será, pero todavía no entra en ningún sitio.',
+      'Estamos preparando el sistema de cuentas. Puedes pulsar «Entrar» para ver una vista previa del panel, pero todavía no se guarda ninguna sesión real.',
     previewCta: 'Ver el wizard de bienvenida',
   },
   admin: {
@@ -187,6 +187,36 @@ export const es: Messages = {
     previewNote: 'Vista previa: todavía no hay contenido guardado.',
     comingSoon: 'Próximamente',
   },
+  sidebar: {
+    profileName: 'Tu perfil',
+    profileRole: 'Vista previa',
+    menuLabel: 'Menú',
+    home: 'Inicio',
+    profile: 'Perfil',
+    friends: 'Amigos',
+    activity: 'Actividad',
+    settingsLabel: 'Ajustes',
+    supportLabel: 'Ayuda y guías',
+    signOut: 'Cerrar sesión',
+    openMenu: 'Abrir el menú',
+    closeMenu: 'Cerrar el menú',
+    previewNote: 'Vista previa sin cuentas reales.',
+  },
+  modules: {
+    badge: 'Próximamente',
+    profile: {
+      title: 'Tu perfil',
+      body: 'Aquí podrás cambiar tu nombre, tu foto, los colores de tu espacio y el fondo de pantalla. Todavía no está disponible.',
+    },
+    friends: {
+      title: 'Amigos',
+      body: 'Aquí verás a las personas que sigues y quién te sigue, y podrás buscarlas por nombre. Todavía no está disponible.',
+    },
+    activity: {
+      title: 'Tu actividad',
+      body: 'Aquí verás cuántas pelis, series, documentales y libros has visto o leído, con su gráfico y su lista. Todavía no está disponible.',
+    },
+  },
   academy: {
     title: 'Academia',
     intro: 'Guías cortitas de cada pantalla, para que sepas qué puedes hacer.',
@@ -196,8 +226,9 @@ export const es: Messages = {
         title: 'La pantalla de entrada',
         body: [
           'Aquí entrarás con tu cuenta cuando esté lista.',
-          'De momento es una vista previa: no entra en ningún sitio.',
-          'Puedes cambiar el idioma arriba a la derecha. El tema se elige en la cabecera al entrar.',
+          'Puedes pulsar «Entrar» para abrir una vista previa del panel, aunque todavía no se guarda ninguna sesión real.',
+          'En la pantalla de entrada, el idioma se cambia arriba a la derecha.',
+          'Al entrar, el tema y el idioma también se pueden cambiar desde la cabecera o el panel lateral.',
         ],
       },
       {
@@ -215,6 +246,16 @@ export const es: Messages = {
         body: [
           'Aquí estarán tus pelis, series, documentales y libros.',
           'La barra de búsqueda buscará solo dentro de lo que tú tienes guardado.',
+        ],
+      },
+      {
+        id: 'sidebar',
+        title: 'El panel lateral',
+        body: [
+          'Aparece al entrar y reúne el perfil, el inicio, los amigos y la actividad.',
+          'El perfil, los amigos y la actividad son páginas de muestra: todavía no guardan datos.',
+          'Puedes plegar la sección Ayuda y guías para dejar el panel más corto.',
+          'Desde el mismo panel puedes cambiar el idioma y el tema, abrir la Ayuda y cerrar la sesión.',
         ],
       },
       {
@@ -275,6 +316,22 @@ export const es: Messages = {
         body: 'La web ya no muestra el pie de página. La administración del login sigue disponible escribiendo #/admin en la dirección.',
         route: '#/admin',
       },
+      {
+        id: 'v0-3-0',
+        date: '2026-12-02',
+        tag: 'nuevo',
+        title: 'Panel lateral después de entrar',
+        body: 'Al pulsar «Entrar» se abre una vista previa con un panel lateral que lleva a Inicio, Perfil, Amigos y Actividad, y permite cerrar sesión. Perfil, Amigos y Actividad todavía son páginas de muestra.',
+        route: '/inicio',
+      },
+      {
+        id: 'v0-3-1',
+        date: '2026-12-02',
+        tag: 'mejora',
+        title: 'Panel lateral a pantalla completa',
+        body: 'El panel lateral se ha pegado a la izquierda, el contenido aprovecha todo el ancho de la pantalla y la sección Ayuda y guías se puede plegar.',
+        route: '/inicio',
+      },
     ],
   },
   help: {
@@ -283,7 +340,7 @@ export const es: Messages = {
     steps: [
       'Pide a una persona adulta que arranque OkisDL (está explicado en la guía de inicio).',
       'Abre la dirección http://localhost:8080 en el navegador.',
-      'Elige tu idioma arriba a la derecha. El tema se elige en la cabecera al entrar.',
+      'Elige tu idioma arriba a la derecha. El tema y el idioma también se cambian en la cabecera o el panel lateral al entrar.',
       'Pulsa «Ver el wizard de bienvenida» para probar las preguntas.',
     ],
     adultNote:

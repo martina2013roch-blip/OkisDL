@@ -3,6 +3,7 @@ import { useLang } from '../i18n/LangProvider';
 import type { Route } from '../router';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
+import { SESSION_ROUTES, Sidebar } from './Sidebar';
 import { ThemeToggle } from './ThemeToggle';
 
 interface AppShellProps {
@@ -15,6 +16,30 @@ export function AppShell({ route, navigate, children }: AppShellProps) {
   const { m } = useLang();
   const isLogin = route === 'login';
 
+  const skipLink = (
+    <a
+      href="#main"
+      className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-brand-contrast"
+    >
+      {m.nav.skip}
+    </a>
+  );
+
+  // Las rutas con panel lateral son una vista previa: no hay sesión real todavía.
+  if (SESSION_ROUTES.includes(route)) {
+    return (
+      <div className="min-h-screen bg-bg">
+        {skipLink}
+        <div className="flex w-full flex-col lg:flex-row lg:items-start lg:gap-4 lg:pl-4 lg:pt-4">
+          <Sidebar route={route} navigate={navigate} />
+          <main id="main" className="w-full min-w-0 flex-1 px-4 py-6 lg:px-8 lg:py-4">
+            {children}
+          </main>
+        </div>
+      </div>
+    );
+  }
+
   const links: { route: Route; label: string }[] = [
     { route: 'help', label: m.nav.help },
     { route: 'academy', label: m.nav.academy },
@@ -25,12 +50,7 @@ export function AppShell({ route, navigate, children }: AppShellProps) {
     <div className="flex min-h-screen flex-col">
       {!isLogin && (
         <>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-brand-contrast"
-          >
-            {m.nav.skip}
-          </a>
+          {skipLink}
 
           <header className="sticky top-0 z-40 border-b border-border bg-surface">
             <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-3 px-4 py-3">

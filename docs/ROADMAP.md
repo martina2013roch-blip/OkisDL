@@ -53,6 +53,7 @@ El proyecto avanza por fases. No se salta una fase sin autorización explícita.
 - [x] Botón de cerrar sesión en la barra superior.
 - [x] Diseño responsive y accesibilidad básica.
 - [x] Ayuda, Academia y Novedades visibles desde el inicio.
+- [x] Panel lateral de navegación (vista previa, sin cuentas reales).
 - [ ] Pantalla de entrada real y sistema de cuentas.
 - [ ] Validación de sesión y permisos en el backend.
 - [ ] Auditoría de operaciones sensibles.
@@ -105,6 +106,7 @@ Módulos previstos: contenido, carpetas, amistades, comentarios, actividad, reco
 
 - Fase: **3 — Esqueleto e infraestructura Docker**.
 - Módulo inicial: **entrada + wizard de bienvenida** (entrada solo como diseño).
+- Panel lateral: **vista previa** en Inicio, Perfil, Amigos y Actividad. Perfil, Amigos y Actividad son páginas de muestra, sin datos ni permisos reales.
 - Administración: **colores, imagen y texto del login**, protegida con clave temporal (`ADMIN_KEY`).
 - Puertos: **8080 (web), 3000 (API), 5433 (base de datos)**.
 - Roles y permisos: **borrador, pendiente de aprobación**.

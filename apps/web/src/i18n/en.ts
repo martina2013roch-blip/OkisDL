@@ -40,7 +40,7 @@ export const en: Messages = {
     previewBadge: 'Preview',
     noticeTitle: 'Accounts are not active yet',
     noticeBody:
-      'We are still building the account system. This screen shows how it will look, but it does not sign you in anywhere yet.',
+      'We are still building the account system. You can press “Sign in” to open a preview of the panel, but no real session is saved yet.',
     previewCta: 'Try the welcome wizard',
   },
   admin: {
@@ -187,6 +187,36 @@ export const en: Messages = {
     previewNote: 'Preview: there is no saved content yet.',
     comingSoon: 'Coming soon',
   },
+  sidebar: {
+    profileName: 'Your profile',
+    profileRole: 'Preview',
+    menuLabel: 'Menu',
+    home: 'Home',
+    profile: 'Profile',
+    friends: 'Friends',
+    activity: 'Activity',
+    settingsLabel: 'Settings',
+    supportLabel: 'Help and guides',
+    signOut: 'Sign out',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    previewNote: 'Preview without real accounts.',
+  },
+  modules: {
+    badge: 'Coming soon',
+    profile: {
+      title: 'Your profile',
+      body: 'Here you will be able to change your name, your photo, the colours of your space and the wallpaper. Not available yet.',
+    },
+    friends: {
+      title: 'Friends',
+      body: 'Here you will see the people you follow and who follows you, and you will be able to search for them by name. Not available yet.',
+    },
+    activity: {
+      title: 'Your activity',
+      body: 'Here you will see how many films, series, documentaries and books you have watched or read, with a chart and a list. Not available yet.',
+    },
+  },
   academy: {
     title: 'Academy',
     intro: 'Short guides for every screen, so you know what you can do.',
@@ -196,8 +226,9 @@ export const en: Messages = {
         title: 'The sign-in screen',
         body: [
           'This is where you will sign in with your account when it is ready.',
-          'For now it is a preview: it does not sign you in anywhere.',
-          'You can change the language at the top right. Choose the theme in the header once you enter.',
+          'You can press “Sign in” to open a preview of the panel, although no real session is saved yet.',
+          'On the sign-in screen, change the language at the top right.',
+          'Once you enter, you can also change the theme and the language in the header or the side panel.',
         ],
       },
       {
@@ -215,6 +246,16 @@ export const en: Messages = {
         body: [
           'Your films, series, documentaries and books will be here.',
           'The search bar will look only inside what you have saved.',
+        ],
+      },
+      {
+        id: 'sidebar',
+        title: 'The side panel',
+        body: [
+          'It appears after signing in and brings together your profile, home, friends and activity.',
+          'Profile, friends and activity are sample pages: they do not store data yet.',
+          'You can collapse the Help and guides section to make the panel shorter.',
+          'From the same panel you can change the language and theme, open Help and sign out.',
         ],
       },
       {
@@ -275,6 +316,22 @@ export const en: Messages = {
         body: 'The website no longer shows the footer. The login administration is still available by typing #/admin in the address.',
         route: '#/admin',
       },
+      {
+        id: 'v0-3-0',
+        date: '2026-12-02',
+        tag: 'nuevo',
+        title: 'Side panel after signing in',
+        body: 'Pressing “Sign in” opens a preview with a side panel that goes to Home, Profile, Friends and Activity, and lets you sign out. Profile, Friends and Activity are still sample pages.',
+        route: '/inicio',
+      },
+      {
+        id: 'v0-3-1',
+        date: '2026-12-02',
+        tag: 'mejora',
+        title: 'Full-width side panel',
+        body: 'The side panel now sits on the left, the content uses the full screen width and the Help and guides section can be collapsed.',
+        route: '/inicio',
+      },
     ],
   },
   help: {
@@ -283,7 +340,7 @@ export const en: Messages = {
     steps: [
       'Ask an adult to start OkisDL (it is explained in the getting-started guide).',
       'Open http://localhost:8080 in your browser.',
-      'Choose your language at the top right. Choose the theme in the header once you enter.',
+      'Choose your language at the top right. You can also change the theme and language in the header or the side panel once you enter.',
       'Press “Try the welcome wizard” to test the questions.',
     ],
     adultNote:

@@ -4,6 +4,9 @@ export type Route =
   | 'login'
   | 'wizard'
   | 'home'
+  | 'profile'
+  | 'friends'
+  | 'activity'
   | 'academy'
   | 'news'
   | 'help'
@@ -14,6 +17,9 @@ const PATH_TO_ROUTE: Record<string, Route> = {
   '/': 'login',
   '/bienvenida': 'wizard',
   '/inicio': 'home',
+  '/perfil': 'profile',
+  '/amigos': 'friends',
+  '/actividad': 'activity',
   '/academia': 'academy',
   '/novedades': 'news',
   '/ayuda': 'help',
@@ -24,6 +30,9 @@ const ROUTE_TO_PATH: Record<Route, string> = {
   login: '/',
   wizard: '/bienvenida',
   home: '/inicio',
+  profile: '/perfil',
+  friends: '/amigos',
+  activity: '/actividad',
   academy: '/academia',
   news: '/novedades',
   help: '/ayuda',

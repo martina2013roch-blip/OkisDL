@@ -18,6 +18,8 @@
   --color-accent: #ff5c9e;
   --color-danger: #b32d47;
   --color-success: #15724c;
+  /* Velo oscuro para el fondo de menús desplegables. */
+  --color-overlay: rgba(36, 26, 53, 0.45);
 
   --radius-lg: 18px;
   --shadow-card: 0 18px 40px -24px rgba(58, 26, 120, 0.45);
@@ -49,6 +51,7 @@
   --color-accent: #ff8cbd;
   --color-danger: #ff8ba0;
   --color-success: #63d6a4;
+  --color-overlay: rgba(0, 0, 0, 0.6);
 
   --shadow-card: 0 18px 40px -24px rgba(0, 0, 0, 0.65);
 }
