@@ -146,6 +146,27 @@ export interface Messages {
     previewNote: string;
     comingSoon: string;
   };
+  sidebar: {
+    profileName: string;
+    profileRole: string;
+    menuLabel: string;
+    home: string;
+    profile: string;
+    friends: string;
+    activity: string;
+    settingsLabel: string;
+    supportLabel: string;
+    signOut: string;
+    openMenu: string;
+    closeMenu: string;
+    previewNote: string;
+  };
+  modules: {
+    badge: string;
+    profile: { title: string; body: string };
+    friends: { title: string; body: string };
+    activity: { title: string; body: string };
+  };
   academy: {
     title: string;
     intro: string;

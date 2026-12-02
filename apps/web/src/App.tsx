@@ -2,12 +2,15 @@ import { useEffect } from 'react';
 import { AppShell } from './components/AppShell';
 import { useLang } from './i18n/LangProvider';
 import { AcademyPage } from './pages/AcademyPage';
+import { ActivityPage } from './pages/ActivityPage';
 import { AdminPage } from './pages/AdminPage';
+import { FriendsPage } from './pages/FriendsPage';
 import { HelpPage } from './pages/HelpPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { NewsPage } from './pages/NewsPage';
 import { OnboardingPage } from './pages/OnboardingPage';
+import { ProfilePage } from './pages/ProfilePage';
 import { useRoute } from './router';
 import type { Route } from './router';
 
@@ -36,6 +39,9 @@ export function App() {
       {route === 'login' && <LoginPage navigate={navigate} />}
       {route === 'wizard' && <OnboardingPage navigate={navigate} />}
       {route === 'home' && <HomePage />}
+      {route === 'profile' && <ProfilePage />}
+      {route === 'friends' && <FriendsPage />}
+      {route === 'activity' && <ActivityPage />}
       {route === 'academy' && <AcademyPage />}
       {route === 'news' && <NewsPage />}
       {route === 'help' && <HelpPage navigate={navigate} />}

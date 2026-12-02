@@ -75,7 +75,8 @@ export function LoginPage({ navigate }: { navigate: (route: Route) => void }) {
             className="login-form"
             onSubmit={(event) => {
               event.preventDefault();
-              setShowNotice(true);
+              // Vista previa: todavía no hay cuentas reales, así que no se guarda ninguna sesión.
+              navigate('home');
             }}
           >
             <div>

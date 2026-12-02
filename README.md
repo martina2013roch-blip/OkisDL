@@ -8,7 +8,7 @@ OkisDL es una web privada para guardar y puntuar las películas, series, documen
 
 | Parte | Qué hace |
 |---|---|
-| `apps/web` | Interfaz React + Vite + TypeScript + Tailwind. Entrada (vista previa), wizard de bienvenida, inicio de prueba, Ayuda, Academia y Novedades en castellano, catalán e inglés. |
+| `apps/web` | Interfaz React + Vite + TypeScript + Tailwind. Entrada (vista previa), panel lateral de vista previa (Inicio, Perfil, Amigos y Actividad), wizard de bienvenida, inicio de prueba, Ayuda, Academia y Novedades en castellano, catalán e inglés. |
 | `#/admin` | Zona de administración del login: colores, imagen y texto. |
 | `apps/api` | Backend NestJS + Prisma. Comprobación de salud y guardado de borradores del wizard. |
 | `packages/types` | Tipos y validaciones compartidas entre web y API (una sola fuente de verdad). |
@@ -50,6 +50,18 @@ En <http://localhost:8080/#/admin> se pueden cambiar los colores, la imagen y el
 - **Cámbiala antes de publicar** y no la subas al repositorio.
 - La imagen se guarda en la base de datos (máximo 2 MB; PNG, JPG o WebP).
 - Esta protección es temporal: cuando existan cuentas y roles, se sustituirá por permisos reales.
+
+## Panel lateral (vista previa)
+
+Al pulsar «Entrar» en la pantalla de entrada se abre una **vista previa** con un panel lateral que reúne:
+
+- **Inicio**: la pantalla de inicio de prueba.
+- **Perfil**, **Amigos** y **Actividad**: páginas de muestra que avisan de que el módulo todavía no está disponible.
+- **Ajustes**: idioma y tema.
+- **Ayuda y guías**: Ayuda, Academia y Novedades. La sección puede plegarse para dejar el panel más corto.
+- **Cerrar sesión**: vuelve a la pantalla de entrada.
+
+En escritorio el panel queda fijo a la izquierda y el contenido aprovecha todo el ancho disponible; en móvil se abre con el botón de menú. **No hay cuentas ni sesiones reales**: al recargar no se guarda ningún acceso.
 
 ## Documentos
 

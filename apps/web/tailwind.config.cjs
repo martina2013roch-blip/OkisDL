@@ -16,6 +16,7 @@ module.exports = {
         accent: 'var(--color-accent)',
         danger: 'var(--color-danger)',
         success: 'var(--color-success)',
+        overlay: 'var(--color-overlay)',
       },
       borderRadius: {
         '2xl': 'var(--radius-lg)',
